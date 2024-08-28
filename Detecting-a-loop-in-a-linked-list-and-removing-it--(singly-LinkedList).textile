@@ -1,0 +1,89 @@
+Floyd's Cycle Detection Algorithm (Tortoise and Hare Algorithm)
+
+This algorithm is used to detect a loop in a linked list. It uses two pointers, one that increments one step at a time (the "tortoise") and another that increments two steps at a time (the "hare"). If there is a loop, these two pointers will eventually meet at some node within the loop.
+
+
+function detectLoop(head):
+  tortoise = head
+  hare = head
+
+  while hare != null and hare.next != null:
+    tortoise = tortoise.next
+    hare = hare.next.next
+
+    if tortoise == hare:
+      return true  // loop detected
+
+  return false  // no loop detected
+
+
+
+Finding the Start of the Loop
+
+Once we've detected a loop using Floyd's algorithm, we need to find the start of the loop. We can do this by initializing two pointers, ptr1 and ptr2, to the head of the list and the meeting point of the tortoise and hare, respectively.
+
+ptr1 = head
+ptr2 = tortoise
+
+
+We then move both pointers one step at a time until they meet again. This meeting point will be the start of the loop.
+
+while ptr1 != ptr2:
+  ptr1 = ptr1.next
+  ptr2 = ptr2.next
+
+Removing the Loop
+
+Once we've found the start of the loop, we need to find the node that points back to the start of the loop. We can do this by moving ptr1 one step at a time until its next pointer points to the start of the loop.
+
+ptr1 = ptr1.next
+while ptr1.next != ptr2:
+  ptr1 = ptr1.next
+
+Finally, we can remove the loop by updating the next pointer of the node that points back to the start of the loop to null.
+
+ptr1.next = null
+
+
+
+
+
+
+
+
+
+
+
+
+
+code in java
+
+class Solution {
+    // Function to remove a loop in the linked list.
+    public static void removeLoop(Node head) {
+        // code here
+        // remove the loop without losing any nodes
+        boolean flag=false;
+        Node tortoise =head;
+        Node hare =head;
+        while(hare!= null && hare.next!= null){
+             tortoise=tortoise.next;
+             hare=hare.next.next;
+             if(tortoise == hare){
+                  flag=true; break; }
+        }
+        if(flag==false) return;
+        
+        Node ptr1=head;
+        Node ptr2=tortoise;
+        while(ptr1!=ptr2){
+            ptr1=ptr1.next;
+            ptr2=ptr2.next;
+        }
+        ptr2=ptr2.next;
+        while(ptr2.next!=ptr1){
+            ptr2=ptr2.next;
+        }
+        ptr2.next=null;
+    }
+}**************
